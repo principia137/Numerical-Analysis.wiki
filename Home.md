@@ -6,14 +6,14 @@ This wiki based on professor Ha's lecture note for computational physics class a
     Computer is just a tool.. we are learning physics!
 
 ## 1. Runge Kunta method
-Think about Simple Harmonic Oscillations.<br/>
-$\ddot{x}+w^2x=0  \mapsto \frac{v_f-v_i}{\Delta{t}}+w^2x=0  \mapsto v_f=v_i - x w^2\times\Delta{t}$<br/>
+Let's think about Simple Harmonic Oscillations examples for Runge Kunta method.<br/>
+$\ddot{x}+w^2x=0  \to \\ \frac{v_f-v_i}{\Delta{t}}+w^2x=0  \to v_f=v_i - x w^2\times\Delta{t}$<br/>
 $G \equiv -x w^2$<br/>
 we define G as above. then we can write the equation like this.<br/>
 $v_f=v_i+ G\times\Delta{t}$<br/>
 $x_f=x_i+v_i\times \Delta{t}$<br/>
-G is a slope! if we find what the G is then we can find velocity after $\Delta{t}$. Repeat this process.<br/>
-
+G is a slope! if we find what the G is then we can find velocity after $\Delta{t}$. Repeat this process and update the value. That is the key concept of the RK method.<br/>
+![slope](.img\slope.png)
 
 > 1st order Runge Kunta method<br/>
 
@@ -57,38 +57,18 @@ plt.legend()
 plt.grid(True)
 plt.show()
 ```
+![Figure_1](.\img\Figure_1.png)
 
 There is another example for driving oscillations.<br/>
 $m\ddot{x} + c\dot{x} + kx = F(t)$<br/>
-
-$y=\begin{pmatrix} \dot{x} \\ x \end{pmatrix}=
-\begin{pmatrix}
-m & 0 \\
-0 & 1 \\
-\end{pmatrix}
-\begin{pmatrix}
-\ddot{x} \\ \dot{x}
-\end{pmatrix}
-+
-\begin{pmatrix}
-c & k \\
--1 & 0 \\
-\end{pmatrix}
-\begin{pmatrix}
-\dot{x} \\ x
-\end{pmatrix}
-=
-\begin{pmatrix}
-F(t) \\ 0
-\end{pmatrix}$<br/>
-
+A= ((m,0),(0,1))  B= ((c,k),(-1,0)) F=(F(t),0)<br/>
 $A\dot{y}+By=F$<br/>
 $y_f=y_i+A^{-1}(F-By_i)\Delta{t}$<br/>
 $G\equiv A^{-1}(F-By_i)$<br/>
 And then, we can write the equations like this.<br/>
 $y_f=y_i+G\times\Delta{t}$<br/>
 
-image
+this is the python code that implement above equations.
 
 ```python
 import matplotlib.pyplot as plt
@@ -111,7 +91,7 @@ c=0.0
 x=1.0
 v=0.0
 omega=sqrt(k/m)
-#1st order Runge Kunta method for Driven oscillation
+
 A=np.array([[m,0],[0,1]])
 B=np.array([[c,k],[-1,0]])
 F=np.array([f,0])
@@ -119,6 +99,7 @@ y=np.array([v,x])
 
 #print(A)
 
+#update with time interval delta t
 for t in time:
     G=np.matmul(np.linalg.inv(A),(F-np.matmul(B,y)))
     y=y+G*delta_t
@@ -126,8 +107,6 @@ for t in time:
     sol_v.append(y[0])
 
 name="Driven Oscillation"
-Force=f
-#label=f'Force:{Force}'
 
 plt.plot(time, sol_x,'r',label="position")
 plt.grid(True)
@@ -136,4 +115,77 @@ plt.title(name)
 plt.show()
 ```
 
+![Figure_2](.\img\Figure_2.png)
+
 > 4th order Runge Kunta method
+
+We will see that 4th order RK method is more accurate than 1st RK method.<br/>
+
+$y_f=y_i+G\times\Delta{t}$<br/>
+$G \equiv \frac{1}{6}k1+\frac{2}{6}k2+\frac{2}{6}k3+\frac{1}{6}k4$<br/>
+k1~k4 is the slope in the time interval.
+G can be defined as different coefficient of each k.
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from math import *
+
+#setting
+delta_t=0.001
+t_min=0
+t_max=100
+time=np.arange(t_min,t_max,delta_t)
+sol_x=[]
+sol_v=[]
+
+#initial condition
+f=0.0
+m=2.0
+k=1.0
+c=0.0
+x=1.0
+v=0.0
+omega=sqrt(k/m)
+
+A=np.array([[m,0],[0,1]])
+B=np.array([[c,k],[-1,0]])
+F=np.array([0,0])
+y=np.array([v,x])
+
+A_inverse=np.linalg.inv(A)
+
+def G(t,y):
+    F[0]=f*np.cos(omega*t)
+    return A_inverse.dot(F-B.dot(y))
+
+def RK4(t,y,delta_t):
+    k1=G(t,y)
+    k2=G(t+0.5*delta_t,y+0.5*delta_t*k1)
+    k3=G(t+0.5*delta_t,y+0.5*delta_t*k2)
+    k4=G(t+0.5*delta_t,y+0.5*delta_t*k3)
+    return 1./6.0*k1 + 2./6*k2+2./6*k3+1./6*k4
+    #return k1
+
+#print(A)
+for t in time:
+    y=y+delta_t*RK4(t,y,delta_t)
+    sol_x.append(y[1])
+    sol_v.append(y[0])
+
+#G=RK4(t,y,delta_t)
+
+name="Driven Oscillation"
+Force=f
+#label=f'Force:{Force}'
+
+plt.plot(time, sol_x,'r',label="position")
+#plt.plot(time, sol_v,'--',label="velocitiy")
+plt.grid(True)
+plt.legend()
+plt.title(name)
+plt.show()
+```
+
+![Figure_3](.\img\Figure_3.png)
+
