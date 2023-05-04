@@ -126,7 +126,7 @@ plt.show()
 
 ![Figure_2](.\img\Figure_2.png)
 
-### Runge Kunta method
+### 2. Runge Kunta method
 
 We will see that Runge Kunta method(also called 4th order RK method) is more accurate than 1st RK method.<br/>
 
