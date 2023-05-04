@@ -5,19 +5,28 @@ This wiki based on professor Ha's lecture note for computational physics class a
 
     Computer is just a tool.. we are learning physics!
 
-## 1. Runge Kunta method
-Let's think about Simple Harmonic Oscillations examples for Runge Kunta method.<br/>
+## 1. Euler method
+Let's think about Simple Harmonic Oscillations examples for Euler method(also called 1st order Runge Kunta method).<br/>
 $\ddot{x}+w^2x=0  \to \\ \frac{v_f-v_i}{\Delta{t}}+w^2x=0  \to v_f=v_i - x w^2\times\Delta{t}$<br/>
 $G \equiv -x w^2$<br/>
 we define G as above. then we can write the equation like this.<br/>
 $v_f=v_i+ G\times\Delta{t}$<br/>
 $x_f=x_i+v_i\times \Delta{t}$<br/>
-G is a slope! if we find what the G is then we can find velocity after $\Delta{t}$. Repeat this process and update the value. That is the key concept of the RK method.<br/>
+This is just 1st order polynomial equation and  G is a slope! if we find what the G is, then we can find velocity after $\Delta{t}$.
+and this velocity determined position after $\Delta{t}$. and by using this velocity and position we can find next G.
+and if we know what the G is, then we can find velocity after $\Delta{t}$ and this velocity determined position after $\Delta{t}$.. 
+and.. and.. and.. 
+
+Repeat this process and update the value(in this process, store each value in the list). That is the key concept of the Euler method. Eventually we got a numerical solution!<br/>
+
+limit..<br/>
+more small $\Delta{t} more accurate.
+but note that Euler method is approximation.
+
 ![slope](.img\slope.png)
 
-> 1st order Runge Kunta method<br/>
-
-Here is the example of 1st order. We can briefly write down a python code.<br/>
+> Examples <br/>
+Here is the example. We can briefly write down a python code. this is based on the pf.Ha's lecture note. <br/>
 
 ```python
 import matplotlib.pyplot as plt
@@ -117,9 +126,9 @@ plt.show()
 
 ![Figure_2](.\img\Figure_2.png)
 
-> 4th order Runge Kunta method
+### Runge Kunta method
 
-We will see that 4th order RK method is more accurate than 1st RK method.<br/>
+We will see that Runge Kunta method(also called 4th order RK method) is more accurate than 1st RK method.<br/>
 
 $y_f=y_i+G\times\Delta{t}$<br/>
 $G \equiv \frac{1}{6}k1+\frac{2}{6}k2+\frac{2}{6}k3+\frac{1}{6}k4$<br/>
