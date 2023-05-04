@@ -20,13 +20,12 @@ and.. and.. and..
 Repeat this process and update the value(in this process, store each value in the list). That is the key concept of the Euler method. Eventually we got a numerical solution!<br/>
 
 limit..<br/>
-more small $\Delta{t} more accurate.
+more small $\Delta{t}$ more accurate.
 but note that Euler method is approximation.
 
 ![slope](.img\slope.png)
 
-> Examples <br/>
-Here is the example. We can briefly write down a python code. this is based on the pf.Ha's lecture note. <br/>
+> Here is the example. We can briefly write down a python code. this is based on the pf.Ha's lecture note. <br/>
 
 ```python
 import matplotlib.pyplot as plt
@@ -126,7 +125,7 @@ plt.show()
 
 ![Figure_2](.\img\Figure_2.png)
 
-### 2. Runge Kunta method
+## 2. Runge Kunta method
 
 We will see that Runge Kunta method(also called 4th order RK method) is more accurate than 1st RK method.<br/>
 
