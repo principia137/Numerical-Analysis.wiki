@@ -15,17 +15,15 @@ $v_f=v_i+ G\times\Delta{t}$<br/>
 $x_f=x_i+v_i\times \Delta{t}$<br/>
 <img width="256" alt="slope_2" src="https://user-images.githubusercontent.com/62958764/237028371-63942187-8c5b-4a68-b326-ac8f451e31ea.png"><br/>
 This is just 1st order polynomial equation and  G is a slope! if we find what the G is, then we can find velocity after $\Delta{t}$.
-and this velocity determined position after $\Delta{t}$. and **by using this velocity and position we can find next G(in case of us, $G \equiv -x w^2$).**
+and this velocity determined position after $\Delta{t}$. and **by using this velocity and position we can find next G**(in case of us, $G \equiv -x w^2$).
 and if we know what the G is, then we can find velocity after $\Delta{t}$ and this velocity determined position after $\Delta{t}$.. 
 and.. and.. and..<br/>
 Repeat this process and update the value(in this process, store each value in the list). That is the key concept of the Euler method. Eventually we got a numerical solution!<br/>
 
-### Limit
 note that Euler method is approximation.
 more small $\Delta{t}$ makes more accurate result.
 
-### Code
-> Here is the example. We can briefly write down a python code. this is based on the pf.Ha's lecture note. <br/>
+> Here is the example. We can briefly write down a python code. <br/>
 
 ```python
 import matplotlib.pyplot as plt
@@ -65,18 +63,20 @@ plt.legend()
 plt.grid(True)
 plt.show()
 ```
-![Figure_1](.\img\Figure_1.png)
+
+![Figure_1](https://user-images.githubusercontent.com/62958764/237031855-5177180c-0535-48b9-8ff7-3ed5c684a52c.png)
 
 There is another example for driving oscillations.<br/>
 $m\ddot{x} + c\dot{x} + kx = F(t)$<br/>
-A= ((m,0),(0,1))  B= ((c,k),(-1,0)) F=(F(t),0)<br/>
+this equation of motion can be expressed of matrix form<br/><br/>
+![equation of motion](https://github.com/principia137/Numerical-Analysis/assets/62958764/4afd2e3e-f5e0-4cc7-a111-082b95e5fb56)<br/><br/>
 $A\dot{y}+By=F$<br/>
 $y_f=y_i+A^{-1}(F-By_i)\Delta{t}$<br/>
 $G\equiv A^{-1}(F-By_i)$<br/>
 And then, we can write the equations like this.<br/>
 $y_f=y_i+G\times\Delta{t}$<br/>
 
-this is the python code that implement above equations.
+> this is the python code that implement above equations.
 
 ```python
 import matplotlib.pyplot as plt
@@ -123,7 +123,7 @@ plt.title(name)
 plt.show()
 ```
 
-![Figure_2](.\img\Figure_2.png)
+![Figure_2](https://github.com/principia137/Numerical-Analysis/assets/62958764/1bf57897-4c59-48ec-beea-e40eec4dcf50)<br/>
 
 # 2. Runge Kunta method
 
