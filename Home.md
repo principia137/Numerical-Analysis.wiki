@@ -13,18 +13,16 @@ $G \equiv -x w^2$<br/>
 we define G as above. then we can write the equation like this.<br/>
 $v_f=v_i+ G\times\Delta{t}$<br/>
 $x_f=x_i+v_i\times \Delta{t}$<br/>
+<img width="256" alt="slope_2" src="https://user-images.githubusercontent.com/62958764/237028371-63942187-8c5b-4a68-b326-ac8f451e31ea.png"><br/>
 This is just 1st order polynomial equation and  G is a slope! if we find what the G is, then we can find velocity after $\Delta{t}$.
-and this velocity determined position after $\Delta{t}$. and by using this velocity and position we can find next G.
+and this velocity determined position after $\Delta{t}$. and **by using this velocity and position we can find next G(in case of us, $G \equiv -x w^2$).**
 and if we know what the G is, then we can find velocity after $\Delta{t}$ and this velocity determined position after $\Delta{t}$.. 
-and.. and.. and.. 
-
+and.. and.. and..<br/>
 Repeat this process and update the value(in this process, store each value in the list). That is the key concept of the Euler method. Eventually we got a numerical solution!<br/>
 
 ### Limit
-more small $\Delta{t}$ more accurate.
-but note that Euler method is approximation.
-
-![slope](.img\slope.png)
+note that Euler method is approximation.
+more small $\Delta{t}$ makes more accurate result.
 
 ### Code
 > Here is the example. We can briefly write down a python code. this is based on the pf.Ha's lecture note. <br/>
