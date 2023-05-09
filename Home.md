@@ -5,7 +5,8 @@ This wiki based on professor Ha's lecture note for computational physics class a
 
     Computer is just a tool.. we are learning physics!
 
-## 1. Euler method
+# 1. Euler method
+### Sprit of method
 Let's think about Simple Harmonic Oscillations examples for Euler method(also called 1st order Runge Kunta method).<br/>
 $\ddot{x}+w^2x=0  \to \\ \frac{v_f-v_i}{\Delta{t}}+w^2x=0  \to v_f=v_i - x w^2\times\Delta{t}$<br/>
 $G \equiv -x w^2$<br/>
@@ -19,12 +20,13 @@ and.. and.. and..
 
 Repeat this process and update the value(in this process, store each value in the list). That is the key concept of the Euler method. Eventually we got a numerical solution!<br/>
 
-limit..<br/>
+### Limit
 more small $\Delta{t}$ more accurate.
 but note that Euler method is approximation.
 
 ![slope](.img\slope.png)
 
+### Code
 > Here is the example. We can briefly write down a python code. this is based on the pf.Ha's lecture note. <br/>
 
 ```python
@@ -125,7 +127,7 @@ plt.show()
 
 ![Figure_2](.\img\Figure_2.png)
 
-## 2. Runge Kunta method
+# 2. Runge Kunta method
 
 We will see that Runge Kunta method(also called 4th order RK method) is more accurate than 1st RK method.<br/>
 
